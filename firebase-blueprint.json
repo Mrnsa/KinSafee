@@ -1,0 +1,59 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for KinSafe",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email", "description": "User email" },
+        "role": { "type": "string", "enum": ["citizen", "security", "admin"], "description": "User role" },
+        "status": { "type": "string", "enum": ["pending", "approved"], "description": "Approval status for citizens" },
+        "displayName": { "type": "string", "description": "User full name" },
+        "phone": { "type": "string", "description": "User phone number" },
+        "documentation": { "type": "string", "description": "Base64 or URL of ID documentation" },
+        "companyName": { "type": "string", "description": "Security company name" },
+        "securityNumber": { "type": "string", "description": "Approved security/license number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation date" }
+      },
+      "required": ["uid", "email", "role", "status"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "A conversation between two users",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "items": { "type": "string" }, "description": "UIDs of the participants" },
+        "lastMessage": { "type": "string", "description": "The most recent message content" },
+        "lastUpdatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of the last message" },
+        "unreadCount": { "type": "object", "description": "Unread message count per participant" }
+      },
+      "required": ["participants", "lastUpdatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "A single message within a chat",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "description": "UID of the sender" },
+        "content": { "type": "string", "description": "Message content" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the message was sent" }
+      },
+      "required": ["senderId", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/chats/{chatId}": {
+      "schema": "Chat",
+      "description": "Active conversations"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a conversation"
+    }
+  }
+}

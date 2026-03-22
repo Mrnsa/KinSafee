@@ -1,0 +1,5 @@
+{
+  "name": "KinSafe",
+  "description": "Application de sécurité mobile pour les citoyens de Kinshasa. Alerte rapide des contacts de confiance et des services de sécurité en cas d'urgence.",
+  "requestFramePermissions": ["geolocation"]
+}
